@@ -91,6 +91,16 @@ describe('L.UTM', function() {
         });
     });
 
+    describe('Clone', function() {
+        it('Creates a copy', function() {
+            var utm = new L.LatLng(44.98, -3.34).utm();
+            var copy = utm.clone();
+            copy.should.not.equal(utm);
+            copy.should.be.instanceOf(L.Utm);
+            copy.dic().should.deep.equal(utm.dic());
+        });
+    });
+
     describe('Exceptions and nulls', function() {
         it('Exceptions', function() {
             var utm = L.utm({x: 0, y: 0, zone: 31});

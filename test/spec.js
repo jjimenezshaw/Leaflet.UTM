@@ -87,6 +87,16 @@ describe('UTM', function() {
         });
     });
 
+    describe('Clone', function() {
+        it('Creates a copy', function() {
+            const point = new LatLng(44.98, -3.34).utm();
+            const copy = point.clone();
+            copy.should.not.equal(point);
+            copy.should.be.instanceOf(Utm);
+            copy.dic().should.deep.equal(point.dic());
+        });
+    });
+
     describe('Exceptions and nulls', function() {
         it('Exceptions', function() {
             const point = utm({x: 0, y: 0, zone: 31});
