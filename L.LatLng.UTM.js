@@ -106,7 +106,7 @@
         },
 
         clone: function() {
-            return L.utm(this);
+            return new L.Utm(this.x, this.y, this.zone, this.band, this.southHemi);
         },
     };
 

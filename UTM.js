@@ -93,7 +93,7 @@ export class Utm {
     }
 
     clone() {
-        return new Utm(this);
+        return new Utm(this.x, this.y, this.zone, this.band, this.southHemi);
     }
 };
 
